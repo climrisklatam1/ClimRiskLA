@@ -4,6 +4,8 @@ Replication notebook for the paper *Climate-Conditioned Robust Portfolios in Lat
 
 The notebook builds the model, downloads the data, runs the out-of-sample evaluation and exports every table and figure used in the paper. It is self-contained: each section starts with the theory it implements, and all intermediate results are printed as they are computed.
 
+**Note: The results in this report are based on the implementation carried out in December 2026 and differ slightly from those reported in the manuscript**.
+
 ## 1. What the notebook does
 
 The model is a distributionally robust CVaR portfolio over a type-2 Wasserstein ball. Climate information enters at every rebalancing date in three places:

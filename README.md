@@ -1,6 +1,6 @@
 # ClimRisk-LATAM: climate-conditioned robust portfolios in Latin American equity markets
 
-Replication notebook for the paper *Climate-Conditioned Robust Portfolios in Latin American Equity Markets*. Notebook file: `ClimRisk_LATAM_v2.ipynb`.
+Replication notebook for the paper *Climate-Conditioned Robust Portfolios in Latin American Equity Markets*. Notebook file: `ClimRisk_LATAM_EN.ipynb`.
 
 The notebook builds the model, downloads the data, runs the out-of-sample evaluation and exports every table and figure used in the paper. It is self-contained: each section starts with the theory it implements, and all intermediate results are printed as they are computed.
 
@@ -18,29 +18,29 @@ Evaluation: Brazil, Mexico, Colombia and Chile (55 stocks), first decision at th
 
 ## 2. Structure
 
-| Section | Content | Runs computations? |
-|---|---|---|
-| §0–§10 | Theory and model engine: protocol and parameters, climate state, state-space model, nominal measure, metric, feasible set, closed-form worst case, metrics, inference, backtest | Definitions only |
-| §A | Analysis functions: ablations, radius frontier, panel inference, figures, replication of the submitted manuscript's radius | Definitions only |
-| §D | Documentary data (universe, expert prior, location of operations, corporate events) and download functions | Definitions only |
-| §E0 | Run information (date, Python, package and solver versions) and data snapshot | Yes |
-| §E | Data download, exposures and assembly by market | Yes |
-| §F0 | Diagnostics before the evaluation | Yes |
-| §F1–§F3 | Main backtest, weights and feasible set, inference | Yes |
-| §F4 | Ablations, CVaR–ε frontier, alternative physical-exposure measures (`RUN_F4`) | Yes, the longest |
-| §F5 | State-space diagnostics | Yes |
-| §F6 | Robustness design: estimation 2014–2021, evaluation 2022–2025 (`RUN_F6`) | Yes |
-| §F7 | Equivalence tests (TOST) of ΔCVaR, pooled and by market | Yes, seconds |
-| §F8 | Convergence of the EM algorithm, sensitivity to initial conditions, spectral bound and iteration limit, and DRO-CC under each alternative (`RUN_F8`) | Yes, long |
-| §F9 | Inputs not available at each decision: PHYS without Aqueduct data, no physical constraint, universe known at the first decision (`RUN_F9`) | Yes |
-| §F10 | Export of LaTeX tables, environment, data vintage, solver status and saved results | Yes |
-| §G | Annex for the referees: specification of the submitted manuscript | Yes |
+| Section | Content |
+|---|---|
+| §0–§10 | Theory and model engine: protocol and parameters, climate state, state-space model, nominal measure, metric, feasible set, closed-form worst case, metrics, inference, backtest | 
+| §A | Analysis functions: ablations, radius frontier, panel inference, figures, replication of the submitted manuscript's radius | 
+| §D | Documentary data (universe, expert prior, location of operations, corporate events) and download functions |
+| §E0 | Run information (date, Python, package and solver versions) and data snapshot | 
+| §E | Data download, exposures and assembly by market | 
+| §F0 | Diagnostics before the evaluation | 
+| §F1–§F3 | Main backtest, weights and feasible set, inference | 
+| §F4 | Ablations, CVaR–ε frontier, alternative physical-exposure measures (`RUN_F4`) | 
+| §F5 | State-space diagnostics | 
+| §F6 | Robustness design: estimation 2014–2021, evaluation 2022–2025 (`RUN_F6`) | 
+| §F7 | Equivalence tests (TOST) of ΔCVaR, pooled and by market | 
+| §F8 | Convergence of the EM algorithm, sensitivity to initial conditions, spectral bound and iteration limit, and DRO-CC under each alternative (`RUN_F8`) | 
+| §F9 | Inputs not available at each decision: PHYS without Aqueduct data, no physical constraint, universe known at the first decision (`RUN_F9`) | 
+| §F10 | Export of LaTeX tables, environment, data vintage, solver status and saved results | 
+| §G | Annex for the referees: specification of the submitted manuscript | 
 
-Cells must be run in order. All parameters are in the `PARAMS` dictionary of §1 and are exported to `tables/params.tex`.
+Cells must be run in order. All parameters are in the `PARAMS` dictionary of §1.
 
 ## 3. Requirements
 
-- Google Colab with a standard CPU runtime. A GPU is not used; selecting one only consumes quota.
+- Google Colab with a standard CPU runtime. 
 - Python 3.10 or later if run locally. Packages: `numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`, `cvxpy`, `clarabel`, `ecos`, `xarray`, `netCDF4`, `requests`, `yfinance`. The first code cell installs the packages that Colab does not ship by default; outside Colab add `yfinance` and `scikit-learn` to that line.
 - Internet access to Yahoo Finance, NOAA PSL (`psl.noaa.gov`, `downloads.psl.noaa.gov`, and the ERDDAP mirror `upwell.pfeg.noaa.gov`) and datahub.io (World Bank carbon-price data).
 
@@ -64,8 +64,6 @@ All other data are downloaded automatically. Three downloads are cached in the w
 ### Data snapshot
 
 Section §E0 saves the output of every download (Yahoo Finance, MEI, GISTEMP, World Bank) in `data_snapshot/`, one pickle file per call, and records in `data_snapshot/manifest.json` the UTC time of the download and the SHA-256 hash of each file. With `SNAPSHOT_MODE = 'auto'` (default) a later run reads the saved files instead of downloading again and checks their hashes, so that the results are reproduced with exactly the same data vintage even if the providers revise their series. `SNAPSHOT_MODE = 'refresh'` downloads again and overwrites the snapshot; `'off'` disables it. To reproduce the paper exactly, place the archived `data_snapshot/` folder in the working directory before running §E. Yahoo Finance data may be subject to the provider's terms of use; the snapshot is intended for replication, and the manifest (dates and hashes) can be published in any case.
-
-No cell generates random, synthetic or sample data. If a source fails, the notebook stops with an explicit message. The only randomness is the bootstrap resampling, controlled by `SEED`.
 
 ## 5. Directories and outputs
 
